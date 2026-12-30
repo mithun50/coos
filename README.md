@@ -3,14 +3,14 @@
 Get one program (change `3a.c` to the file you need):
 
 ```sh
-curl -LO mithun50.github.io/coos-lab-programs/3a.c
+curl -LO mithun50.github.io/coos/3a.c
 gcc 3a.c && ./a.out
 ```
 
 Get everything:
 
 ```sh
-curl -L https://github.com/mithun50/coos-lab-programs/archive/main.tar.gz | tar xz
+curl -L https://github.com/mithun50/coos/archive/main.tar.gz | tar xz
 ```
 
 ## Files
