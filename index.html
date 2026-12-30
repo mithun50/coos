@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COOS Lab Programs</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b1f24;--mut:#59636e;--line:#d8dee4;--code:#f3f5f7;--acc:#0a5cc2}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6eaef;--mut:#98a3b0;--line:#2a323c;--code:#1a2028;--acc:#79b4ff}}
+body{margin:0 auto;max-width:720px;padding:24px 16px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:1.5rem;margin:0 0 4px}
+p{color:var(--mut);margin:0 0 16px}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:12px 0}
+.t{display:flex;justify-content:space-between;gap:12px}
+.t a{color:var(--acc);font-weight:600;text-decoration:none}
+.t span{color:var(--mut);font-size:.875rem;white-space:nowrap}
+button{display:block;width:100%;margin-top:8px;padding:10px 12px;border:0;border-radius:6px;background:var(--code);color:var(--fg);font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc)}
+</style>
+</head>
+<body>
+<h1>COOS Lab Programs</h1>
+<p>Tap a command to copy it. Tap a name to see the code.</p>
+<ul id="l"></ul>
+<script>
+const P=[
+["2.c","fork, exec, wait","2, 6, 8, 12"],
+["3a.c","SJF scheduling","1, 10"],
+["3b.c","Round Robin","3, 13"],
+["4.c","Producer-Consumer","6, 14"],
+["5.c","IPC using FIFO","4, 15"],
+["6.c","Banker's Algorithm","8, 12"],
+["7a.c","Worst Fit","7"],
+["7b.c","Best Fit","5, 13"],
+["7c.c","First Fit","2, 10"],
+["8a.c","LRU page replacement","4, 11"],
+["8b.c","Optimal page replacement","9"],
+["1.s","ARM: ALU operations",""],
+["add.s","ARM: add, immediate","1, 9"],
+["sub.s","ARM: subtract, direct","3, 11"],
+["mul.s","ARM: multiply, indirect","5, 14"],
+["sum.s","ARM: array sum, indexed","7, 15"]];
+const base=location.host+location.pathname.replace(/[^/]*$/,"");
+for(const [f,n,s] of P){
+  const li=document.createElement("li"),t=document.createElement("div"),a=document.createElement("a"),b=document.createElement("button");
+  t.className="t";a.href=f;a.textContent=n;t.append(a);
+  if(s){const e=document.createElement("span");e.textContent="Sets "+s;t.append(e)}
+  const c="curl -LO "+base+f;b.textContent=c;
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(c);b.textContent="Copied"}catch{b.textContent="Press and hold to copy: "+c}setTimeout(()=>b.textContent=c,1500)};
+  li.append(t,b);document.getElementById("l").append(li);
+}
+</script>
+</body>
+</html>

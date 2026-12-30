@@ -3,7 +3,7 @@
 Get one program (change `3a.c` to the file you need):
 
 ```sh
-curl -O https://raw.githubusercontent.com/mithun50/coos-lab-programs/main/3a.c
+curl -LO mithun50.github.io/coos-lab-programs/3a.c
 gcc 3a.c && ./a.out
 ```
 
